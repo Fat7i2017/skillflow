@@ -11,6 +11,8 @@ Skillflow is a visual skill editor for ChatGPT, Claude, and Codex. Design feedba
 
 Use Watch → Custom on the repository to follow releases or discussions. Use Subscribe on an individual conversation to follow that topic.
 
+Read and follow our [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Run and check
 
 Use Node 22.12 or newer and pnpm 10.21.0:

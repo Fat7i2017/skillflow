@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+<title id="title">Skillflow — turn instructions into a clear visual workflow</title><desc id="desc">An illustrative three-step canvas connects Understand, Build, and Verify blocks, with export options for ChatGPT, Claude, and Codex.</desc>
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#30303d"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17151f"/><stop offset="1" stop-color="#0d0d12"/></linearGradient></defs>
+<rect width="1280" height="560" rx="24" fill="url(#bg)"/><rect x="1" y="1" width="1278" height="558" rx="23" fill="none" stroke="#34313f"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+<rect x="40" y="36" width="42" height="42" rx="12" fill="#7c60ec"/><g stroke="white" stroke-width="2" fill="none"><path d="M52 49l18 14M52 65l18-17"/><circle cx="52" cy="49" r="3"/><circle cx="52" cy="65" r="3"/><circle cx="70" cy="48" r="3"/><circle cx="70" cy="63" r="3"/></g>
+<text x="96" y="65" fill="#faf9ff" font-size="27" font-weight="700">Skillflow</text><text x="1240" y="62" text-anchor="end" fill="#aaa5bd" font-size="14">VISUAL SKILL BUILDER</text>
+<text x="64" y="146" fill="#faf9ff" font-size="38" font-weight="700">Give your skills a clearer shape.</text><text x="64" y="182" fill="#b8b3c9" font-size="19">Map the steps. Refine the instructions. Export a skill.</text>
+<rect x="40" y="218" width="1200" height="264" rx="16" fill="#101015" stroke="#302d3b"/><rect x="41" y="219" width="1198" height="262" rx="15" fill="url(#dots)"/>
+<g stroke="#8678b5" stroke-width="2" fill="none"><path d="M366 344h91"/><path d="M802 344h91"/><path d="M449 339l8 5-8 5M885 339l8 5-8 5"/></g>
+<g fill="#252330" stroke="#494251"><rect x="70" y="268" width="296" height="160" rx="13"/><rect x="458" y="268" width="344" height="160" rx="13"/><rect x="894" y="268" width="316" height="160" rx="13"/></g>
+<g fill="#b5a1ff" font-size="12" font-weight="600" letter-spacing="1.5"><text x="94" y="299">01 / UNDERSTAND</text><text x="482" y="299">02 / BUILD</text><text x="918" y="299">03 / VERIFY</text></g>
+<g fill="#faf9ff" font-size="21" font-weight="650"><text x="94" y="338">Define the goal</text><text x="482" y="338">Connect the steps</text><text x="918" y="338">Check the result</text></g>
+<g fill="#b8b3c9" font-size="15"><text x="94" y="370">Inputs, context, and constraints.</text><text x="482" y="370">Instructions, decisions, and resources.</text><text x="918" y="370">Expected output and evidence.</text></g>
+<text x="64" y="522" fill="#b8b3c9" font-size="15">For ChatGPT · Claude · Codex</text><text x="1216" y="522" text-anchor="end" fill="#958ba9" font-size="13">SKILL.md + portable packages</text></g></svg>

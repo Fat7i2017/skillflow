@@ -1,70 +1,94 @@
-# Skillflow
+<p align="center">
+  <img src="docs/assets/skillflow-overview.svg" alt="Skillflow: a visual workflow from understanding a request through building and verification, with exports for ChatGPT, Claude, and Codex" width="100%" />
+</p>
 
-A visual skill editor for ChatGPT, Claude, and Codex. Build a skill on a dark, canvas-first workspace, connect typed blocks, and export a portable skill package.
+<h1 align="center">Skillflow</h1>
+<p align="center">Build clearer AI skills on a visual canvas.</p>
+<p align="center">
+  <a href="https://fat7i2017.github.io/skillflow/"><strong>Open the editor</strong></a> ·
+  <a href="docs/USER-GUIDE.md">User guide</a> ·
+  <a href="https://github.com/Fat7i2017/skillflow/discussions">Community</a> ·
+  <a href="https://github.com/Fat7i2017/skillflow/releases/tag/v0.1.0">Public preview</a>
+</p>
+<p align="center">
+  <a href="https://github.com/Fat7i2017/skillflow/actions/workflows/ci.yml"><img src="https://github.com/Fat7i2017/skillflow/actions/workflows/ci.yml/badge.svg" alt="Build and lint status" /></a>
+  <a href="https://github.com/Fat7i2017/skillflow/actions/workflows/pages.yml"><img src="https://github.com/Fat7i2017/skillflow/actions/workflows/pages.yml/badge.svg" alt="Pages deployment status" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b7de0" alt="MIT license" /></a>
+</p>
 
-[Open Skillflow](https://fat7i2017.github.io/skillflow/) · [Ideas and questions](https://github.com/Fat7i2017/skillflow/discussions) · [Report a bug](https://github.com/Fat7i2017/skillflow/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+Skillflow turns Markdown instructions into connected, editable blocks. Organize a skill for **ChatGPT, Claude, or Codex**, refine it on a dark canvas, and export `SKILL.md` or an assistant-specific ZIP. The illustration above shows the workflow concept.
 
-**Public preview — v0.1.0.** The online editor saves drafts in your current browser. Export the graph or ZIP for backup and transfer; clearing browser data removes your draft. The online edition cannot save to the owner's Mac or sync between computers. Use the local LAN edition below for owner-side storage.
+**Status: v0.1.0 public preview.** The editor is usable today. Direct assistant installation, cloud sync, and workflow execution are future work. Read the [current limits](#current-limits) before relying on it for production work.
 
-## Use with ChatGPT, Claude, and Codex
+## Try it in a minute
 
-Choose **ChatGPT / Codex** or **Claude** beside the Package button, then download the ZIP. Claude exports a named folder with `SKILL.md` and attachments. ChatGPT/Codex export includes `agents/openai.yaml` and the graph. You can also export plain `SKILL.md`. Installation is manual; the editor does not connect to your assistant account or run a workflow. See [assistant setup](docs/ASSISTANTS.md).
+1. [Open Skillflow](https://fat7i2017.github.io/skillflow/) in your browser. No account or API key is required.
+2. Start with the example, or import the [sample content-review skill](examples/content-review.SKILL.md).
+3. Double-click a block to edit its instructions. Right-click empty space to add a block; drag between handles to connect steps.
+4. Choose **ChatGPT / Codex** or **Claude**, then download **Package**. Export the graph too, so you can reopen the canvas later.
 
-## Join the project
+Your online draft stays in the current browser. Export backups regularly; clearing browser data removes the draft. The editor does not upload your skills to GitHub.
 
-Share ideas and questions in Discussions, report reproducible bugs in Issues, or propose code/documentation through a pull request. Use **Watch → Custom** on GitHub to subscribe to releases or discussions, and **Subscribe** to follow one conversation. Read [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Architecture](docs/ARCHITECTURE.md), and the [Changelog](CHANGELOG.md).
+## What you can do
+
+| Capability | Included |
+| --- | --- |
+| Visual editing | Pan, zoom, connect blocks, edit instructions on the canvas, and label arrows |
+| Structured skills | 12 block types for instructions, inputs, checks, outputs, resources, and flow |
+| Markdown | Import basic `SKILL.md`, preview the instructions, and export Markdown |
+| Portable files | Export the editable graph and attach scripts, references, or assets |
+| Assistant packages | ChatGPT/Codex ZIP with OpenAI UI metadata; Claude ZIP with a named skill folder |
+| Local sharing | Run on a Mac and save to its shared file from computers on trusted Wi-Fi |
+
+See the [user guide](docs/USER-GUIDE.md) and [assistant setup](docs/ASSISTANTS.md) for details. Package formats are checked; installation and activation in signed-in ChatGPT and Claude accounts still need host-level testing. Availability depends on the assistant and workspace settings.
 
 ## Run locally
 
-```bash
+Requires **Node.js 22.12+** and **pnpm 10.21.0**.
+
+```sh
+git clone https://github.com/Fat7i2017/skillflow.git
+cd skillflow
 pnpm install --frozen-lockfile
-npm run dev
+pnpm dev
 ```
 
-Open the local URL printed by Vite. Build and check with `npm run build` and `npm run lint`.
+Open the URL printed in the terminal. Run `pnpm lint` and `pnpm build` to check a change. See [local development and LAN setup](docs/LOCAL-DEVELOPMENT.md) for shared saving, stop controls, and Pages builds.
 
-## Share on the same Wi-Fi
+## Join the project
 
-```bash
-npm run lan
-```
+Ideas, design feedback, documentation, accessibility improvements, bug reports, and code are welcome.
 
-This detects the Mac's current Wi-Fi address and prints a URL such as `http://10.x.x.x:5173/`. Open that URL in a browser on this Mac or the other computer. The server listens on all network interfaces, so it can keep running if the Mac changes Wi-Fi; use the Mac's new address after a network change. The Mac running this command owns the shared save file at `data/skillflow.json`. Every block edit is saved there after a short delay. Each browser also keeps a local draft. To stop the server, press Ctrl+C in its terminal or run `npm run stop:lan` from another terminal.
+- **Suggest or ask:** [Discussions](https://github.com/Fat7i2017/skillflow/discussions).
+- **Report a bug:** [issue forms](https://github.com/Fat7i2017/skillflow/issues/new/choose).
+- **Contribute a change:** read [Contributing](CONTRIBUTING.md), fork the repository, and open a pull request.
+- **Follow progress:** use **Watch → Custom** on GitHub for releases or discussions, or **Subscribe** on a conversation.
+- **Report a vulnerability:** use the [private security form](https://github.com/Fat7i2017/skillflow/security/advisories/new).
 
-The URL changes if the Mac changes networks. Both computers should use the current URL. This version is for sequential editing: reload before switching computers, and avoid editing the same graph in two browsers at once. Anyone who can reach the LAN URL can edit this graph, so use a trusted network.
+Please follow our [code of conduct](CODE_OF_CONDUCT.md). The [roadmap](docs/ROADMAP.md) lists proposed work; it is not a release promise.
 
-## Current workflow
+## Current limits
 
-1. Import a `SKILL.md` with `name` and `description` frontmatter, or start from the example. Standalone numbered steps and checklist-like bullet rules become connected blocks, while their original Markdown section heading is preserved on export.
-2. Work directly on the canvas. It opens focused on the first blocks; **Fit canvas** shows the whole graph with shorter cards and clear margins. Double-click or right-click empty space to open the searchable 12-block picker. Drag from a block's right handle to another block, or drop on empty space to add a connected block. Scroll to pan, pinch or use the controls to zoom.
-3. Click the edit icon or double-click a block to write its instructions on the canvas. Its title is generated from the first clause as you write; the small Material Symbol shows its type. Select a block to change its type or app, script, or reusable-skill reference in the inspector. Select an arrow to label or delete the connection. The left rail opens the step list and skill settings. Delete removes a block; Delete and reconnect (Shift+Delete, or Shift+Backspace on Mac keyboards) preserves the surrounding flow.
-4. Type `/` in an instruction field to choose an integration. It inserts a tag such as `[[app:figma]]` and shows it on the node. Tags are guidance for the skill author; they do not connect or authorize an app.
-5. Preview and export `SKILL.md`. Download a ZIP with `SKILL.md`, `skillflow.graph.json`, `agents/openai.yaml`, and any files you attached under `scripts/`, `references/`, or `assets/`.
-6. Use **Save on this Mac** in Skill settings to make a revisioned skill folder under `data/skills/<skill-name>/`. The shared graph still saves automatically to `data/skillflow.json` after edits. Export the `.skillflow.json` graph separately to retain arrows, positions, and node order.
+- One canvas per browser; no accounts, cloud sync, or live collaboration.
+- Graph connections describe a process; they do not execute it or grant integration permissions.
+- Markdown import handles a basic frontmatter/section format; full-folder import and lossless round-tripping remain future work.
+- Online drafts are stored in browser local storage without application-level encryption. Keep graph backups.
+- LAN mode has no authentication and is intended for trusted networks. Do not expose the development server to the internet.
+- This preview has not received an independent security audit. See the [security policy](SECURITY.md).
 
-The shared save is an editable graph; saved package folders are separate snapshots. The editor does not install skills automatically. To use a package with ChatGPT Skills, upload the ZIP from ChatGPT's Skills interface if your account supports it. For a local Codex project, review and place the package files in its `.agents/skills/<skill-name>/` folder. See [ChatGPT connection paths](docs/BLOCKS-AND-CHATGPT.md).
+## Project knowledge
 
-## Project map
-
-| Path | Responsibility |
+| Guide | Purpose |
 | --- | --- |
-| `src/model.ts` | Versioned graph data and local draft loading |
-| `src/blocks.ts` | Twelve block definitions, icons, and picker groups |
-| `src/components/BlockPicker.tsx` | Searchable canvas block picker |
-| `src/package.ts` | Skill package validation, ZIP export, and attachments |
-| `vite.config.ts` | Shared graph API and owner-side file saving |
-| `data/skillflow.json` | Auto-saved graph on the server owner's computer; ignored by Git |
-| `data/skills/` | Revisioned package folders saved on the owner Mac; ignored by Git |
-| `src/markdown.ts` | Markdown import and export boundary |
-| `src/integrations.ts` | Slash-picker catalog and tag recognition |
-| `src/nodes/SkillNode.tsx` | Custom React Flow node |
-| `src/App.tsx` | Editor layout and interactions |
-| `scripts/` | Wi-Fi launch and stop commands |
-| `docs/PROJECT.md` | Product scope, decisions, and next milestones |
-| `docs/BLOCKS-AND-CHATGPT.md` | Block palette and connection paths for ChatGPT and Codex |
-| `docs/ROADMAP.md` | Prioritized features and the next implementation slice |
+| [User guide](docs/USER-GUIDE.md) | Canvas controls, saving, and exports |
+| [Assistant setup](docs/ASSISTANTS.md) | ChatGPT, Claude, and Codex package usage |
+| [Architecture](docs/ARCHITECTURE.md) | Components, storage boundaries, and deployment |
+| [Project brief](docs/PROJECT.md) | Product scope and engineering decisions |
+| [Roadmap](docs/ROADMAP.md) | Proposed improvements and acceptance criteria |
+| [Changelog](CHANGELOG.md) | Version history |
 
-Based on the official [React Flow Vite template](https://github.com/xyflow/vite-react-flow-template) at commit `e3a1d0cc0b41d8260fb60ae68ce873c96e342067`. The template and React Flow are MIT licensed; see `LICENSE`.
+## License and credits
 
-Icons use Google's [Material Symbols Rounded](https://developers.google.com/fonts/docs/material_symbols), bundled for offline use under Apache 2.0. The notice is at `public/fonts/LICENSE-MATERIAL-SYMBOLS`.
-The editor's own controls, including zoom, fit, and canvas lock, use this icon set. React Flow still draws the graph edges, handles, and minimap.
+Skillflow is released under the [MIT license](LICENSE). Built with [React Flow](https://reactflow.dev/) and the official [React Flow Vite template](https://github.com/xyflow/vite-react-flow-template), starting at `e3a1d0cc0b41d8260fb60ae68ce873c96e342067`. Original license notices are preserved. Google Material Symbols Rounded is bundled under [Apache 2.0](public/fonts/LICENSE-MATERIAL-SYMBOLS).
+
+An independent community project. Not affiliated with or endorsed by OpenAI, Anthropic, Google, or Figma.
