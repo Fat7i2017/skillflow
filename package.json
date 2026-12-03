@@ -1,6 +1,6 @@
 {
   "name": "skillflow",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.21.0",
@@ -10,6 +10,7 @@
     "lan": "node scripts/lan.mjs",
     "stop:lan": "node scripts/stop-lan.mjs",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --mode pages",
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview"
   },

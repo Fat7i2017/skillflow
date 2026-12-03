@@ -46,6 +46,7 @@ import { titleFromContent } from "./titles";
 import { bytesToBase64, downloadPackage, packageEntries, readPackageFile, safeSkillName } from "./package";
 
 const nodeTypes = { skill: SkillNodeComponent };
+const isStaticSite = import.meta.env.MODE === "pages";
 export default function App() {
   const [initial] = useState(loadGraph);
   const [name, setName] = useState(initial.name);
@@ -62,6 +63,7 @@ export default function App() {
   const [edges, setEdges, onEdgesChange] = useEdgesState(initial.edges);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
+  const [exportTarget, setExportTarget] = useState<"chatgpt" | "claude">("chatgpt");
   const [view, setView] = useState<"canvas" | "markdown">("canvas");
   const [panel, setPanel] = useState<"steps" | "inspector" | null>(null);
   const [quickAdd, setQuickAdd] = useState<{
@@ -73,10 +75,12 @@ export default function App() {
   const initialViewportSet = useRef(false);
   const [canvasLocked, setCanvasLocked] = useState(false);
   const [query, setQuery] = useState("");
-  const [notice, setNotice] = useState("Your work is saved in this browser");
+  const [notice, setNotice] = useState(isStaticSite
+    ? "Saved in this browser. Export the graph or ZIP to keep a copy."
+    : "Your work is saved in this browser");
   const [storageMode, setStorageMode] = useState<
     "loading" | "shared" | "local"
-  >("loading");
+  >(isStaticSite ? "local" : "loading");
   const saveQueue = useRef<Promise<unknown>>(Promise.resolve());
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     try {
@@ -159,6 +163,7 @@ export default function App() {
   );
 
   useEffect(() => {
+    if (isStaticSite) return;
     let cancelled = false;
     fetch("/api/graph", { cache: "no-store" })
       .then(async (response) => {
@@ -457,8 +462,8 @@ export default function App() {
   };
   const exportPackage = () => {
     try {
-      downloadPackage(graph);
-      setNotice("Downloaded a skill ZIP for ChatGPT Skills upload or local installation.");
+      downloadPackage(graph, exportTarget);
+      setNotice("Downloaded the skill ZIP. Review its instructions before installing in your chosen assistant.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not build the skill package.");
     }
@@ -573,7 +578,10 @@ export default function App() {
           <button className="button button-primary" onClick={exportMarkdown}>
             <Icon name="download" size={18} /> SKILL.md
           </button>
-          <button className="button package-button" title="Download ChatGPT skill package" aria-label="Download ChatGPT skill package" onClick={exportPackage}>
+          <select aria-label="Skill package format" value={exportTarget} onChange={(event) => setExportTarget(event.target.value as "chatgpt" | "claude")}>
+            <option value="chatgpt">ChatGPT / Codex</option><option value="claude">Claude</option>
+          </select>
+          <button className="button package-button" title="Download skill package" aria-label="Download skill package" onClick={exportPackage}>
             <Icon name="folder_zip" size={18} /> Package
           </button>
         </div>
@@ -810,7 +818,7 @@ export default function App() {
               </div>
               <div className="package-section">
                 <div className="package-section__title"><Icon name="folder_zip" size={18} /> PACKAGE FILES</div>
-                <p>Attach scripts, references, or assets for the skill ZIP. Files also save to this Mac with the graph.</p>
+                <p>Attach scripts, references, or assets for the skill ZIP. {storageMode === "shared" ? "Files also save to the owner Mac with the graph." : "This browser keeps the draft; download the graph or ZIP to keep a separate copy."}</p>
                 <div className="package-attach">
                   <select value={fileFolder} onChange={(event) => setFileFolder(event.target.value as typeof fileFolder)} aria-label="Attachment folder">
                     <option value="references">References</option><option value="scripts">Scripts</option><option value="assets">Assets</option>
@@ -821,7 +829,7 @@ export default function App() {
                 <div className="package-file-list">{files.map((file) => <div key={file.path}><Icon name="draft" size={15} /><span title={file.path}>{file.path}</span><button title={`Remove ${file.path}`} aria-label={`Remove ${file.path}`} onClick={() => setFiles((current) => current.filter((item) => item.path !== file.path))}><Icon name="close" size={16} /></button></div>)}</div>
                 <div className="package-actions">
                   <button onClick={exportPackage}><Icon name="download" size={17} /> Download ZIP</button>
-                  <button onClick={savePackageOnMac}><Icon name="save" size={17} /> Save on this Mac</button>
+                  {storageMode === "shared" && <button onClick={savePackageOnMac}><Icon name="save" size={17} /> Save on this Mac</button>}
                 </div>
               </div>
             </div>

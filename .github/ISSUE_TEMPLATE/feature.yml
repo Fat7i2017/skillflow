@@ -1,0 +1,21 @@
+name: Feature request
+description: Propose a scoped improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: How would we know it works?
+    validations:
+      required: true

@@ -1,8 +1,20 @@
 # Skillflow
 
-A local, visual editor for Codex and ChatGPT skills. Build a skill on a dark, canvas-first workspace, connect typed blocks, and export a portable skill package.
+A visual skill editor for ChatGPT, Claude, and Codex. Build a skill on a dark, canvas-first workspace, connect typed blocks, and export a portable skill package.
 
-## Run on this Mac
+[Open Skillflow](https://fat7i2017.github.io/skillflow/) · [Ideas and questions](https://github.com/Fat7i2017/skillflow/discussions) · [Report a bug](https://github.com/Fat7i2017/skillflow/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+
+**Public preview — v0.1.0.** The online editor saves drafts in your current browser. Export the graph or ZIP for backup and transfer; clearing browser data removes your draft. The online edition cannot save to the owner's Mac or sync between computers. Use the local LAN edition below for owner-side storage.
+
+## Use with ChatGPT, Claude, and Codex
+
+Choose **ChatGPT / Codex** or **Claude** beside the Package button, then download the ZIP. Claude exports a named folder with `SKILL.md` and attachments. ChatGPT/Codex export includes `agents/openai.yaml` and the graph. You can also export plain `SKILL.md`. Installation is manual; the editor does not connect to your assistant account or run a workflow. See [assistant setup](docs/ASSISTANTS.md).
+
+## Join the project
+
+Share ideas and questions in Discussions, report reproducible bugs in Issues, or propose code/documentation through a pull request. Use **Watch → Custom** on GitHub to subscribe to releases or discussions, and **Subscribe** to follow one conversation. Read [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Architecture](docs/ARCHITECTURE.md), and the [Changelog](CHANGELOG.md).
+
+## Run locally
 
 ```bash
 pnpm install --frozen-lockfile

@@ -11,6 +11,12 @@ export function safeSkillName(value: string): string {
 export function validatePackage(graph: SkillGraph): string | null {
   const error = validateSkill(graph);
   if (error) return error;
+  const paths = new Set<string>();
+  for (const file of graph.files ?? []) {
+    if (!/^(scripts|references|assets)\/[^.\\/][^\\/]*$/.test(file.path) || file.path.includes(String.fromCharCode(0)) || paths.has(file.path))
+      return "Attachments need unique, safe paths under scripts/, references/, or assets/.";
+    paths.add(file.path);
+  }
   for (const node of graph.nodes.filter((item) => item.data.kind === "script")) {
     const path = node.data.resource?.trim();
     if (!path?.startsWith("scripts/") || !graph.files?.some((file) => file.path === path))
@@ -92,11 +98,16 @@ export function zipEntries(entries: PackageEntry[]): Blob {
   return new Blob([...local, directory, end] as BlobPart[], { type: "application/zip" });
 }
 
-export function downloadPackage(graph: SkillGraph): void {
-  const url = URL.createObjectURL(zipEntries(packageEntries(graph)));
+export function downloadPackage(graph: SkillGraph, target: "chatgpt" | "claude" = "chatgpt"): void {
+  const entries = packageEntries(graph);
+  const packaged = target === "claude"
+    ? entries.filter((entry) => entry.path !== "agents/openai.yaml" && entry.path !== "skillflow.graph.json")
+      .map((entry) => ({ ...entry, path: `${safeSkillName(graph.name)}/${entry.path}` }))
+    : entries;
+  const url = URL.createObjectURL(zipEntries(packaged));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${safeSkillName(graph.name)}.zip`;
+  link.download = `${safeSkillName(graph.name)}-${target}.zip`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

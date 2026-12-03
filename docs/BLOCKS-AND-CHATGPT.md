@@ -1,4 +1,6 @@
-# Blocks and ChatGPT connection
+# Blocks and assistant connections
+
+For ChatGPT, Claude, and Codex package formats and installation guidance, see [Assistant setup](ASSISTANTS.md).
 
 ## Current state
 

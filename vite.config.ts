@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -11,6 +12,26 @@ const graphFile = join(
   "skillflow.json",
 );
 const skillPackagesDir = join(dirname(graphFile), "skills");
+
+// Browsers must use the API from the same origin; CLI clients have no Origin.
+function allowApiRequest(req: IncomingMessage, res: ServerResponse): boolean {
+  const origin = req.headers.origin;
+  const crossSite = req.headers["sec-fetch-site"] === "cross-site";
+  let sameOrigin = !origin;
+  try { if (origin) sameOrigin = new URL(origin).host === req.headers.host; } catch { sameOrigin = false; }
+  if (crossSite || !sameOrigin) {
+    res.statusCode = 403;
+    res.end(JSON.stringify({ error: "Use the editor on the same origin" }));
+    return false;
+  }
+  if (["POST", "PUT"].includes(req.method ?? "") &&
+      req.headers["content-type"]?.split(";")[0].trim() !== "application/json") {
+    res.statusCode = 415;
+    res.end(JSON.stringify({ error: "Use application/json" }));
+    return false;
+  }
+  return true;
+}
 
 function validPackagePath(path: string): boolean {
   if (["SKILL.md", "skillflow.graph.json", "agents/openai.yaml"].includes(path)) return true;
@@ -26,6 +47,7 @@ function packageStore(): Plugin {
       server.middlewares.use("/api/package", async (req, res) => {
         res.setHeader("Content-Type", "application/json; charset=utf-8");
         res.setHeader("Cache-Control", "no-store");
+        if (!allowApiRequest(req, res)) return;
         if (req.method !== "POST") {
           res.statusCode = 405;
           res.end(JSON.stringify({ error: "Use POST" }));
@@ -83,6 +105,7 @@ function graphStore(): Plugin {
       server.middlewares.use("/api/graph", async (req, res) => {
         res.setHeader("Content-Type", "application/json; charset=utf-8");
         res.setHeader("Cache-Control", "no-store");
+        if (!allowApiRequest(req, res)) return;
         if (req.method === "GET") {
           try {
             res.end(await readFile(graphFile, "utf8"));
@@ -143,7 +166,8 @@ function graphStore(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === "pages" ? "/skillflow/" : "/",
   plugins: [react(), graphStore(), packageStore()],
   server: { watch: { ignored: ["**/data/**"] } },
-});
+}));

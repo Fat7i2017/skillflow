@@ -11,8 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
-data/*.json
-data/skills/
+data/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
 .skillflow-server.pid
 
 # Editor directories and files
